@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/radio_bg"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="16dp">
+
+    <!-- Quick Malaysia & Genre Filter Row -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/genreChipRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnGenreMalaysia"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_radio_accent_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Malaysia"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_accent_on"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGenrePop"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_radio_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Pop"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGenreRock"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_radio_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Rock"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGenreChill"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_radio_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Chill"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGenreJazz"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_radio_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Jazz"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGenre80s"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_radio_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="80s"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- 2-Column Station Grid -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvStations"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never" />
+
+        <TextView
+            android:id="@+id/tvRadioListStatus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="Loading Malaysia stations..."
+            android:textColor="@color/radio_text_secondary"
+            android:textSize="17sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Floating Bottom Now Playing Capsule -->
+    <LinearLayout
+        android:id="@+id/webRadioNowPlayingBar"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="@drawable/bg_radio_floating_dock"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/tvNowPlayingStation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Select a Malaysia station to stream"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNowPlayingIcy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Live ICY song titles feed directly into LRCLIB Lyrics"
+                android:textColor="@color/radio_accent"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnViewStreamLyrics"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_radio_accent_button"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="View Lyrics →"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_accent_on"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnStreamPlayPause"
+            android:layout_width="90dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_radio_button"
+            android:text="Play"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnStreamStop"
+            android:layout_width="78dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_radio_button"
+            android:text="Stop"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_secondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

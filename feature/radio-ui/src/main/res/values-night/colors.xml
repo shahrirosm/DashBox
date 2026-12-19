@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gemini / Stitch Dark Mode -->
+    <color name="radio_bg">#0E0F13</color>
+    <color name="radio_surface">#161820</color>
+    <color name="radio_surface_elevated">#1E212B</color>
+    <color name="radio_surface_pressed">#2A2F3D</color>
+    <color name="radio_divider">#282B36</color>
+    <color name="radio_accent">#A8C7FA</color>
+    <color name="radio_accent_pressed">#8AB4F8</color>
+    <color name="radio_accent_on">#0B1221</color>
+    <color name="radio_accent_soft">#172033</color>
+    <color name="radio_accent_soft_border">#2A3C5E</color>
+    <color name="radio_accent_soft_text">#E8F0FE</color>
+    <color name="radio_grad_start">#8AB4F8</color>
+    <color name="radio_grad_end">#C58AF9</color>
+    <color name="radio_text_primary">#F1F3F4</color>
+    <color name="radio_text_secondary">#9AA0A6</color>
+    <color name="radio_text_dim">#5F6677</color>
+    <color name="radio_live">#81C995</color>
+    <color name="radio_live_bg">#162C22</color>
+</resources>

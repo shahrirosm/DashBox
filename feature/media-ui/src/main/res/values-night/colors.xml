@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gemini / Stitch Dark Mode (Night Highway Theme) -->
+    <color name="dash_bg">#0E0F13</color>
+    <color name="dash_surface">#161820</color>
+    <color name="dash_surface_elevated">#1E212B</color>
+    <color name="dash_surface_pressed">#2A2F3D</color>
+    <color name="dash_divider">#282B36</color>
+    <color name="dash_accent">#A8C7FA</color>
+    <color name="dash_accent_pressed">#8AB4F8</color>
+    <color name="dash_accent_on">#0B1221</color>
+    <color name="dash_accent_soft">#172033</color>
+    <color name="dash_accent_soft_border">#2A3C5E</color>
+    <color name="dash_accent_soft_text">#E8F0FE</color>
+    <color name="dash_grad_start">#8AB4F8</color>
+    <color name="dash_grad_end">#C58AF9</color>
+    <color name="dash_text_primary">#F1F3F4</color>
+    <color name="dash_text_secondary">#9AA0A6</color>
+    <color name="dash_text_dim">#5F6677</color>
+    <color name="dash_bt_ok">#81C995</color>
+    <color name="dash_bt_mcu">#A8C7FA</color>
+</resources>

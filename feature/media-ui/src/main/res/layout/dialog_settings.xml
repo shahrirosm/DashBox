@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/dash_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DashBox Settings &amp; T3 P1 Setup"
+            android:textColor="@color/dash_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Mock Simulator Section -->
+        <Switch
+            android:id="@+id/switchMockMode"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Mock Playback Simulator (Laptop/Emulator)"
+            android:textColor="@color/dash_text_primary"
+            android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/switchSimulateNoAvrcpPos"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Simulate T3 P1 AVRCP (No Position / Duration)"
+            android:textColor="@color/dash_text_secondary"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnDemoTrack1"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="Blinding Lights"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnDemoTrack2"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="The Chain"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnDemoTrack3"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="Take On Me"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- In-App Bluetooth Connection Manager & T3 P1 Inspector Shortcuts -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnManageBluetooth"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="Manage Bluetooth"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_bt_mcu"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnHardwareInspector"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="T3 P1 Inspector"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_accent"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- MCU Profile Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Stock Head Unit Bluetooth Package (from ADB Task 0)"
+            android:textColor="@color/dash_text_secondary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/etCustomBtPackage"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_dash_pill"
+            android:hint="e.g. com.tw.bt or com.xyauto.bt (blank = auto)"
+            android:inputType="textNoSuggestions"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColor="@color/dash_text_primary"
+            android:textColorHint="@color/dash_text_dim"
+            android:textSize="15sp" />
+
+        <!-- Permissions & Cache Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnNotifAccess"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="Notification Access"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnA11yAccess"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="Accessibility (Tier 3)"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnClearCache"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dash_button"
+                android:text="Clear LRC Cache"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_accent"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSaveClose"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_dash_accent_button"
+            android:text="Save &amp; Close"
+            android:textAllCaps="false"
+            android:textColor="@color/dash_accent_on"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

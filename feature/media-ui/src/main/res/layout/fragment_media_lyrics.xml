@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dash_bg"
+    android:paddingStart="10dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="14dp">
+
+    <!-- SPACIOUS GEMINI-STYLE LYRICS CANVAS -->
+    <FrameLayout
+        android:id="@+id/lyricsContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@id/floatingMediaDock"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSyncedLyrics"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="32dp"
+            android:paddingTop="110dp"
+            android:paddingEnd="32dp"
+            android:paddingBottom="110dp"
+            android:visibility="gone" />
+
+        <ScrollView
+            android:id="@+id/svPlainLyrics"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvPlainLyrics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:lineSpacingExtra="8dp"
+                android:padding="24dp"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="22sp" />
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/statusOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tvStatusTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Ready for Music"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatusSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="Lyrics from LRCLIB will appear here automatically."
+                android:textColor="@color/dash_text_secondary"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btnRetryLyrics"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_dash_accent_button"
+                android:minWidth="160dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="Retry Lyrics"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_accent_on"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- SIGNATURE FLOATING BOTTOM MEDIA CAPSULE (Gemini Prompt-Bar Inspired) -->
+    <LinearLayout
+        android:id="@+id/floatingMediaDock"
+        android:layout_width="0dp"
+        android:layout_height="84dp"
+        android:background="@drawable/bg_dash_floating_dock"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Left: Track Title, Artist, Capture Tier & Live Clock -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/tvTrackTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Waiting for Audio..."
+                android:textColor="@color/dash_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTrackArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Connect phone or Mock"
+                    android:textColor="@color/dash_text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvClockPosition"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvCaptureTier"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Center: Circular Transport Controls -->
+        <ImageButton
+            android:id="@+id/btnPrev"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_dash_button"
+            android:contentDescription="Previous Track"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_dash_prev" />
+
+        <ImageButton
+            android:id="@+id/btnPlayPause"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_dash_circle_accent"
+            android:contentDescription="Play or Pause"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_dash_pause" />
+
+        <ImageButton
+            android:id="@+id/btnNext"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_dash_button"
+            android:contentDescription="Next Track"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_dash_next" />
+
+        <!-- Right: Pill Sync Offset Stepper -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_dash_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <Button
+                android:id="@+id/btnOffsetMinus"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="-0.5"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnOffsetReset"
+                android:layout_width="54dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_dash_active_lyric"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="+0.0s"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_accent_soft_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnOffsetPlus"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="+0.5"
+                android:textAllCaps="false"
+                android:textColor="@color/dash_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnRestartTimer"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_dash_button"
+            android:contentDescription="Reset Timer"
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="↺"
+            android:textColor="@color/dash_text_secondary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

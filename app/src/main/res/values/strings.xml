@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DashBox</string>
+    <string name="a11y_service_description">Reads currently playing track title and artist from your head unit\'s stock Bluetooth Music app when standard Android media metadata is unavailable.</string>
+</resources>

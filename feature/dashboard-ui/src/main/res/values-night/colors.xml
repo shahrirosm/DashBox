@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dleft_bg">#0E0F13</color>
+    <color name="dleft_surface">#161820</color>
+    <color name="dleft_surface_2">#1E212B</color>
+    <color name="dleft_border">#282B36</color>
+    <color name="dleft_accent">#A8C7FA</color>
+    <color name="dleft_accent_on">#0B1221</color>
+    <color name="dleft_text_primary">#F1F3F4</color>
+    <color name="dleft_text_secondary">#9AA0A6</color>
+    <color name="dleft_live_bg">#162C22</color>
+    <color name="dleft_live_text">#81C995</color>
+</resources>

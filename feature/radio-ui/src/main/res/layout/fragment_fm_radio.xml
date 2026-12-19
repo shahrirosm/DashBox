@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/radio_bg"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="16dp">
+
+    <!-- Top Band Switcher + Save Preset + Stock FM Fallback -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_radio_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <Button
+                android:id="@+id/btnBandFm1"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_radio_accent_button"
+                android:text="FM1"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_accent_on"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnBandFm2"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="@android:color/transparent"
+                android:text="FM2"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnBandAm"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="@android:color/transparent"
+                android:text="AM"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvFmModeStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:paddingEnd="14dp"
+            android:text="Mock FM • Stereo Lock"
+            android:textColor="@color/radio_live"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSavePresetMode"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_radio_accent_button"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="+ Save Preset"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_accent_on"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnOpenStockFm"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_radio_button"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Stock FM"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Studio Tuner Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_radio_card"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvRdsStation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_radio_soft_pill"
+            android:paddingStart="16dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="5dp"
+            android:text="HITZ 92.9"
+            android:textColor="@color/radio_accent_soft_text"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvFrequencyReadout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-light"
+            android:text="92.9 MHz"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="58sp" />
+
+        <TextView
+            android:id="@+id/tvRdsRadioText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Kuala Lumpur · All The Hits"
+            android:textColor="@color/radio_text_secondary"
+            android:textSize="15sp" />
+
+        <SeekBar
+            android:id="@+id/seekFrequencyDial"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginStart="48dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="48dp"
+            android:progressTint="@color/radio_accent"
+            android:thumbTint="@color/radio_accent" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnSeekDown"
+                android:layout_width="124dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_radio_button"
+                android:text="◀ Seek"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStepDown"
+                android:layout_width="90dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_radio_button"
+                android:text="-0.1"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStepUp"
+                android:layout_width="90dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_radio_button"
+                android:text="+0.1"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnSeekUp"
+                android:layout_width="124dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_radio_button"
+                android:text="Seek ▶"
+                android:textAllCaps="false"
+                android:textColor="@color/radio_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Save Mode Hint Banner -->
+    <TextView
+        android:id="@+id/tvSavePresetHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Tap any preset slot below to save current frequency (or long-press anytime)"
+        android:textColor="@color/radio_accent"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- 6 Rounded Presets (Tap to tune / Tap in Save Mode or Long-Press anytime to save) -->
+    <LinearLayout
+        android:id="@+id/presetRow"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnPreset1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_radio_button"
+            android:text="89.9"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPreset2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_radio_button"
+            android:text="92.9"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPreset3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_radio_button"
+            android:text="94.5"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPreset4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_radio_button"
+            android:text="97.6"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPreset5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_radio_button"
+            android:text="101.8"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPreset6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_radio_button"
+            android:text="103.3"
+            android:textAllCaps="false"
+            android:textColor="@color/radio_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

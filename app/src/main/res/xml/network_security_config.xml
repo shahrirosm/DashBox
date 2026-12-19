@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        Allwinner T3 P1 units often ship with Android 7.1.x (API 25) system trust stores
+        missing Let's Encrypt ISRG Root X1. Bundling ISRG Root X1 guarantees HTTPS calls
+        to lrclib.net, Radio Browser, and Open-Meteo succeed cleanly.
+    -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

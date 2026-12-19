@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DashBox" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/dash_bg</item>
+        <item name="android:colorBackground">@color/dash_bg</item>
+        <item name="android:statusBarColor">@color/dash_bg</item>
+        <item name="android:navigationBarColor">@color/dash_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorAccent">@color/dash_accent</item>
+    </style>
+</resources>
